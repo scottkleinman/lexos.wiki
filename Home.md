@@ -1,3 +1,3 @@
 Welcome to the Lexos development wiki!
 
-* Using mkdocs
+* [Using mkdocs](https://github.com/scottkleinman/lexos/wiki/Using-mkdocs#using-mkdocs)
