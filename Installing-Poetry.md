@@ -10,7 +10,7 @@ curl -sSL https://raw.githubusercontent.com/python-poetry/poetry/master/get-poet
 
 ## Windows
 
-Installing on Windows can be complicated. The method that seems to work most commonly is to open the Windows Powershell prompt and run
+Installing on Windows can be complicated. The method that seems to work most commonly is to open the Anaconda prompt and run
 
 ```
 (Invoke-WebRequest -Uri https://raw.githubusercontent.com/python-poetry/poetry/master/install-poetry.py -UseBasicParsing).Content | python -
