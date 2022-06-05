@@ -5,3 +5,4 @@ Welcome to the Lexos development wiki!
 * [Using mkdocs](https://github.com/scottkleinman/lexos/wiki/Using-mkdocs#using-mkdocs)
 * [API Test Data](https://github.com/scottkleinman/lexos/wiki/API-Test-Data)
 * [GitHub Tutorial](https://github.com/scottkleinman/lexos/wiki/GitHub-Tutorial)
+* [Guide to Lexos Loader Modules](https://github.com/scottkleinman/lexos/wiki/Guide-to-Lexos-Loader-Modules)
