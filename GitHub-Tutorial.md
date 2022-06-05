@@ -1,5 +1,3 @@
-# GitHub Tutorial
-
 ## Installation
 
 If you do not have git installed on your machine, visit the [GitHub git installation guide](https://github.com/git-guides/install-git) to do so
