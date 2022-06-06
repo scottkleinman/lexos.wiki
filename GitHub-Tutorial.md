@@ -22,6 +22,8 @@ To pull the most recent changes from the github repo, run the command `git pull 
 
 ## Branching
 
+When making changes to a GitHub project, you usually do not want to make changes directly to the main to avoid critical mistakes and to have main always be a working version of the code. For this purpose we use branches.  
+
 `git branch` gives a list of the names of all local branches. `git branch -a` will include remote branches in the list.  
 to create a new local branch, run `git branch branch_name`  
 to move to an existing branch, run `git checkout branch_name`  
