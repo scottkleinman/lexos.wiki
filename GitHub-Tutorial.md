@@ -37,3 +37,11 @@ branch_name (time since branch was pushed)
 There should be a button attached to the message that says "Compare & pull request." Clicking that will allow you to create a request for the branch to be merged into the main branch. Give the request a title and a good description of the changes made, then click create pull request.  
   
 If the recently pushed branches message does not appear, you can still create the pull request. Navigate to pull requests tab of the repo and click on the new pull request button. From here there will be two branch names separated by a left-pointing arrow. Make sure the branch on the left is main, and the branch on the right is the branch you wish to merge. Click "create pull request" which will bring you the screen to add a title and description.
+
+## Video Tutorials
+
+If you would like to practice git, here are some useful video tutorials you can follow along with:  
+>Note: These videos are not associated with the Lexos team in any way, they are just helpful tutorials we have found online
+  
+[Tutorial by Corey Shafer](https://www.youtube.com/watch?v=HVsySz-h9r4)  
+[Tutorial by freeCodeCamp.org](https://www.youtube.com/watch?v=RGOj5yH7evk)
