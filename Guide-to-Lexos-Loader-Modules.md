@@ -24,7 +24,7 @@ Notes:
 ```python
 # Return a list of raw download paths
 paths = utils.get_github_raw_paths(path_to_repo_dir, user=user, repo=repo, branch=branch)
-loader = Loader(paths)
+loader.load(paths)
 ```
 
 ## Datasets (One File with Multiple Texts)
