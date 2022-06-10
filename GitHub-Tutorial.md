@@ -4,32 +4,37 @@ If you do not have git installed on your machine, visit the [GitHub git installa
 
 ## Cloning the repo
 
-To clone the repo, in the command prompt, `cd` to the folder you wish to clone the repo to, and run the command `git clone https://github.com/scottkleinman/lexos.git`.
+To clone the repo, in the command prompt:  
+1. `cd` to the directory you wish to clone the repo to
+2. run `git clone https://github.com/scottkleinman/lexos.git`.
 
 ## Committing and Pushing
 
 When you are ready to commit changes, there are a few steps to go through: 
 
-1. run `git status` to see which files on your local repo have had changes made to them
-2. run `git add` to stage specific files to be committed. Add individual file names after `git add` to indicate which files to be staged, or run `git add --all` to add all changed files.
-3. run `git commit` to commit the changes to the local repo. Add `-m "your title" -m "your description"` to add a title and description to the commit.
+1. run `git status` - Shows which files in your local repo have had changes made to them as well as their stage status: red for not staged, green for staged
+2. run `git add file_name` - stages specific files or folders to be committed.  
+      `git add --all` - stages all changed files.
+3. run `git commit -m "your title" -m "your description"` - commits the changes of staged files to the local repo. Always add a title and description to the commit.
 >Note: If you are intending to push to a branch that other people are also working on (i.e. main) you should pull from the github repo before pushing
-4. run `git push origin branch_name` \(e.x. main\) to push commits to the github repo. 
+4. run `git push origin branch_name` - push commits to the github repo. 
 
 ## Pulling
 
-To pull the most recent changes from the github repo, run the command `git pull origin branch_name`.
+To pull the most recent changes from the github repo, run the command:  
+ `git pull origin branch_name`
 
 ## Branching
 
 When making changes to a GitHub project, you usually do not want to make changes directly to the main to avoid critical mistakes and to have main always be a working version of the code. For this purpose we use branches.  
 
-`git branch` gives a list of the names of all local branches. `git branch -a` will include remote branches in the list.  
-to create a new local branch, run `git branch branch_name`  
-to move to an existing branch, run `git checkout branch_name`  
-  
-While working in a branch commands function exactly the same as in main (except you would be pushing/pulling to that branch instead of main).  
-You do not want to have your branch be significantly behind main, so you will want to periodically pull from the remote main into your local main, move to the branch you are working on, and run `git merge origin main` to bring the branch up to date with main. Conflicts may arise between main and your branch when you do this, so those will need to be resolved. Visual Studio Code has an intuitive ui to help manage resolving conflicts.  
+`git branch` - gives a list of the names of all local branches.  
+`git branch -a` - gives a list of the names of all local and remote branches.  
+`git branch branch_name` - creates a new local branch.  
+`git checkout branch_name` - move to an existing branch.  
+`git merge branch_name`- merge local branch branch_name into the branch you are currently in.  
+    
+>You do not want to have your branch be significantly behind main, so you will want to periodically pull from the remote main into your local main, move to the branch you are working on, and run `git merge main` to bring the branch up to date with the remote main. Conflicts may arise between main and your branch when you do this, so those will need to be resolved. Visual Studio Code has an intuitive ui to help manage resolving conflicts.  
   
 When you are ready to merge you branch into the main branch the best way to do so is on GitHub. Make sure to push your final changes to the branch the navigate to the repo on GitHub. On the main page of the repo there should be a message saying:  
  "you recently pushed branches:"  
