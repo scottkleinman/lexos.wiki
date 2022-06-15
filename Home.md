@@ -2,6 +2,7 @@ Welcome to the Lexos development wiki!
 
 * [Problems Installing Dependencies](https://github.com/scottkleinman/lexos/wiki/Problems-Installing-Dependencies)
 * [Installing Poetry](https://github.com/scottkleinman/lexos/wiki/Installing-Poetry)
+* [Setting Up Your Environment with Poetry](https://github.com/scottkleinman/lexos/wiki/Setting-Up-Your-Environment-with-Poetry)
 * [Using mkdocs](https://github.com/scottkleinman/lexos/wiki/Using-mkdocs#using-mkdocs)
 * [API Test Data](https://github.com/scottkleinman/lexos/wiki/API-Test-Data)
 * [GitHub Tutorial](https://github.com/scottkleinman/lexos/wiki/GitHub-Tutorial)
