@@ -67,7 +67,7 @@ If you use the method above, you will need to begin each notebook with a cell th
 
 The script can be found in the [tests/notebooks](https://github.com/scottkleinman/lexos/tree/main/tests/notebooks) folder of the repository. Depending on where you put it, you may need to adjust either the path to the script, or the path to the lexos folder.
 
-### Creating Poetry Kernel
+### Creating a Poetry Kernel
 
 Does Poetry have a solution for this madness? It has several. The most straightforward ones seem to involve creating a separate kernel for Poetry in Jupyter Lab. The following approach seems to me to be the most seamless and straightforward.
 
