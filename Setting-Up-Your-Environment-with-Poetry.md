@@ -59,3 +59,10 @@ Then install all the dependencies listed in the `pyproject.toml` file using `pip
 
 Does Poetry have a solution for this madness? You can open up a shell directly within the Poetry environment, following the instructions [here](https://python-poetry.org/docs/basic-usage/#activating-the-virtual-environment). It is not clear to me whether Jupyter notebooks will then have access to dependencies in the environment or whether you first have to make Jupyter a dependency. I have not yet dared to test this, so I am sticking with the double install approach. However, at some point, we might want to test if this is a more straightforward route.
 
+Until the Lexos API is made into a package, it cannot be imported straightforwardly into a Jupyter notebook. Instead, the notebook's `sys.path` has to be set to the local folder containing Lexos. The easiest way to do this is to run a short script in the first cell of the notebook:
+
+```
+%run jupyter_local_setup.py ../../../lexos
+```
+
+The script can be found in the [tests/notebooks](https://github.com/scottkleinman/lexos/tree/main/tests/notebooks) folder of the repository. Depending on where you put it, you may need to adjust either the path to the script, or the path to the lexos folder.
