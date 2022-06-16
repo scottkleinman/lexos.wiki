@@ -24,7 +24,7 @@ poetry add --dev mkdocstrings-python
 
 With any luck, `mkdocs` should now work in your environment. Test it by running `poetry run mkdocs serve`. Remember that, since we are running `mkdocs` in our Poetry environment, you always have to precede `mkdocs` commands with `poetry run`.
 
-## Adding the Other Project Dependencies
+## Add the Other Project Dependencies
 
 You should now be able to go through `pyproject_bk.toml` and add the other project dependencies with `poetry add <PACKAGE>`. Or you can copy them into `pyproject.toml` and run `poetry install`. When everything is working, delete `pyproject_bk.toml` so that you don't accidentally push it to GitHub.
 
