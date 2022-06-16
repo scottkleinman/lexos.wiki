@@ -48,6 +48,8 @@ This will (a) set your code formatter to use [Black](https://black.readthedocs.i
 
 ## Running Jupyter Notebooks
 
+### Running from an Anaconda Environment
+
 At this stage, Jupyter Notebooks/Lab is not a development dependency. This means that, when you run Jupyter notebooks, you will be running them from your Anaconda base environment (or another environment you set up). This environment will not have the dependencies installed and will give you messages like `module spacy not found`. So you will have to install the dependencies one by one and be responsible for syncing their versions with those in the `poetry.lock` file. This may argue for setting up a dedicated lexos API environment, in case you want to install other packages or package versions for a different project. To do create an Anaconda environment, run the following:
 
 ```
@@ -57,12 +59,49 @@ conda activate lexos-api
 
 Then install all the dependencies listed in the `pyproject.toml` file using `pip`.
 
-Does Poetry have a solution for this madness? You can open up a shell directly within the Poetry environment, following the instructions [here](https://python-poetry.org/docs/basic-usage/#activating-the-virtual-environment). It is not clear to me whether Jupyter notebooks will then have access to dependencies in the environment or whether you first have to make Jupyter a dependency. I have not yet dared to test this, so I am sticking with the double install approach. However, at some point, we might want to test if this is a more straightforward route.
-
-Until the Lexos API is made into a package, it cannot be imported straightforwardly into a Jupyter notebook. Instead, the notebook's `sys.path` has to be set to the local folder containing Lexos. The easiest way to do this is to run a short script in the first cell of the notebook:
+If you use the method above, you will need to begin each notebook with a cell that sets the `sys.path` to the local folder containing Lexos. The easiest way to do this is to run a short script in the first cell of the notebook:
 
 ```
 %run jupyter_local_setup.py ../../../lexos
 ```
 
 The script can be found in the [tests/notebooks](https://github.com/scottkleinman/lexos/tree/main/tests/notebooks) folder of the repository. Depending on where you put it, you may need to adjust either the path to the script, or the path to the lexos folder.
+
+### Creating Poetry Kernel
+
+Does Poetry have a solution for this madness? It has several. The most straightforward ones seem to involve creating a separate kernel for Poetry in Jupyter Lab. The following approach seems to me to be the most seamless and straightforward.
+
+1. _Outside the Poetry environment_ run `pip install poetry-kernel`. Make sure you don't have a Jupyter process running, or you will get a permission error.
+2. If your `pyproject.toml` file does not have `ipykernel` as a dependency, run `poetry add --dev ipykernel`.
+
+You're now ready to start Jupyter Lab:
+
+```
+poetry run jupyter lab
+```
+
+To start a new notebook, click the "Poetry" launcher tile instead of the "Python 3 (ipykernel)" tile.
+
+If you are opening an existing notebook, look for the current kernel in the top right corner. It may read "Python 3 (ipykernel)". Click it and follow the instructions to change the kernel to "Poetry". Alternatively, select "Kernel > Change kernel..." from the menu.
+
+You can now "import lexos" without any further path adjustments.
+
+Note that there is a similar procedure for selecting the kernel in VS Code if you want to run notebooks there. Start by running the following code:
+
+```
+poetry env info -p
+```
+
+This will give you the path to your virtual environment. In the bottom right corner of VS Code, click on your Python environment, it will probably say something like "Python 3.9.12 ('base': conda)". Click "Enter interpreter path" and type the path to your Poetry environment. Then select that path. Any new or existing notebooks will now run in your Poetry environment.
+
+Another (untested) approach after you have installed `ipykernel` is to run the following:
+
+```
+# Create a new kernel with a unique name
+poetry run python -m ipykernel install --name=Lexos
+
+# From the project root folder:
+poetry run env PYTHONPATH=`pwd` jupyter lab
+```
+
+This should give you a "Lexos" kernel when you launch Jupyter Lab.
