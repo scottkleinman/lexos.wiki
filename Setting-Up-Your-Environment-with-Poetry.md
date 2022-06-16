@@ -45,4 +45,17 @@ From the View menu, select `Command Palette > Preferences: Open Settings (JSON)`
 ```
 
 This will (a) set your code formatter to use [Black](https://black.readthedocs.io/en/stable/), (b) set VS Code to apply formatting when a file is saved, (c) set [isort](https://pycqa.github.io/isort/) to be compatible with Black, and (d) prevent Markdown from being incorrectly formatted with Black when a Markdown file is saved.
- 
+
+## Running Jupyter Notebooks
+
+At this stage, Jupyter Notebooks/Lab is not a development dependency. This means that, when you run Jupyter notebooks, you will be running them from your Anaconda base environment (or another environment you set up). This environment will not have the dependencies installed and will give you messages like `module spacy not found`. So you will have to install the dependencies one by one and be responsible for syncing their versions with those in the `poetry.lock` file. This may argue for setting up a dedicated lexos API environment, in case you want to install other packages or package versions for a different project. To do create an Anaconda environment, run the following:
+
+```
+conda create --name lexos-api (or whatever you want to name it)
+conda activate lexos-api
+```
+
+Then install all the dependencies listed in the `pyproject.toml` file using `pip`.
+
+Does Poetry have a solution for this madness? You can open up a shell directly within the Poetry environment, following the instructions [here](https://python-poetry.org/docs/basic-usage/#activating-the-virtual-environment). It is not clear to me whether Jupyter notebooks will then have access to dependencies in the environment or whether you first have to make Jupyter a dependency. I have not yet dared to test this, so I am sticking with the double install approach. However, at some point, we might want to test if this is a more straightforward route.
+
