@@ -22,7 +22,7 @@ poetry add --dev mkdocstrings
 poetry add --dev mkdocstrings-python
 ```
 
-With any luck, `mkdocs` should now work in your environment. Test it by running `poetry run mkdocs serve`. Remember that, since we are running `mkdocs` in our Poetry environment, you always have to precede `mkdocs` commands with `poetry run`.
+With any luck, `mkdocs` should now work in your environment. Test it by running `poetry run mkdocs serve`. Remember that, since we are running `mkdocs` in our Poetry environment, you always have to precede `mkdocs` commands with `poetry run`. Note also that you will need to `cd` to the `doc_src` folder, the folder containing `mkdocs.yml` to run `mkdocs` commands.
 
 ## Add the Other Project Dependencies
 
