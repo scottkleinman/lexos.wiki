@@ -29,7 +29,7 @@ loader.load(paths)
 
 ## Datasets (One File with Multiple Texts)
 
-> **Note:** This module is not quite ready for use. It has been tested with local files, but it has not yet been tested with directories or urls.
+> **Note:** Good test data for datasets is not yet available.
 
 It is increasingly common for text analysis and NLP tools to use datasets in which many texts are stored in a single file. The simplest is a line-delineated plain text file, where each text is on a separate line. Other common formats include csv/tsv with one text per row, json, jsonl (new-line delineated json), and Excel spreadsheets. Ideally, there should be a `DatasetLoader` module, parallelling the standard `Loader`, to handle these formats. Work on this is in progress but is not yet ready for prime time. In the meantime, a fairly powerful `Dataset` class is available, which does much of the required. Works. If called in a form like `dataset = Dataset.parse_csv("source.csv")`, a list of texts can then be accessed with `dataset.texts`. These can then be added to the standard `Loader` like any other list of texts.
 
