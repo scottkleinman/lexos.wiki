@@ -31,7 +31,7 @@ loader.load(paths)
 
 > **Note:** Good test data for datasets is not yet available.
 
-It is increasingly common for text analysis and NLP tools to use datasets in which many texts are stored in a single file. The simplest is a line-delineated plain text file, where each text is on a separate line. Other common formats include csv/tsv with one text per row, json, jsonl (new-line delineated json), and Excel spreadsheets. Ideally, there should be a `DatasetLoader` module, parallelling the standard `Loader`, to handle these formats. Work on this is in progress but is not yet ready for prime time. In the meantime, a fairly powerful `Dataset` class is available, which does much of the required. Works. If called in a form like `dataset = Dataset.parse_csv("source.csv")`, a list of texts can then be accessed with `dataset.texts`. These can then be added to the standard `Loader` like any other list of texts.
+It is increasingly common for text analysis and NLP tools to use datasets in which many texts are stored in a single file. The simplest is a line-delineated plain text file, where each text is on a separate line. Other common formats include csv/tsv with one text per row, json, jsonl (new-line delineated json), and Excel spreadsheets. Ideally, there should be a `DatasetLoader` module, parallelling the standard `Loader`, to handle these formats. Work on this is in progress but is not yet ready for prime time. In the meantime, a fairly powerful `Dataset` class is available, which does much of the required. Works. If called in a form like `dataset = Dataset.parse_csv("source.csv")`, a list of texts can then be accessed with `dataset.texts`. These can then be added to the standard `Loader` like any other list of texts. See the bottom of this section for an example.
 
 A preliminary draft of the documentation for using the `Dataset` class is provided below.
 
@@ -115,6 +115,33 @@ dataset = Dataset.parse_jsonl(source, title_field="label", text_field="content")
 ```
 
 JSON data is parsed with [`pandas.read_json()`](https://pandas.pydata.org/docs/reference/api/pandas.read_json.html), so any Pandas keyword arguments for this method are accepted.
+
+### Methods of Combining Datasets with the Standard `Loader` Class
+
+If you know the data type of your data (say, a CSV), the simplest method of adding a dataset to the `Loader` is as follows:
+
+```python
+from lexos.io.dataset import Dataset
+from lexos.io.smart import Loader
+
+dataset = Dataset.parse_csv("source.csv")
+loader = Loader()
+loader.texts = dataset.texts
+```
+
+The `DatasetLoader` class provides some general format detection so that you do not need to remember to call `parse_csv()`: 
+
+```python
+from lexos.io.dataset import Dataset, DatasetLoader
+from lexos.io.smart import Loader
+
+dataset = DatasetLoader("source.csv")
+loader = Loader()
+loader.texts = dataset.data.texts
+```
+
+Additionally, `DatasetLoader` can handle zip archives and multiple files, as long as they have the same metadata requirements.
+
 
 ## Integration with the `Corpus` Module
 
