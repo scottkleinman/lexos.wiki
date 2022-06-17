@@ -39,10 +39,10 @@ A Dataset object is an instance [Pydantic](https://pydantic-docs.helpmanual.io/)
 
 Datasets have four built-in properties:
 
-- Dataset.data: A synonym for `Dataset.dict()`
-- Dataset.dataframe: A synonym for `Dataset.df()`
-- Dataset.names: A list of "title" values in the dataset.
-- Dataset.texts: A list of "text" values in the dataset. 
+- `Dataset.data`: A synonym for `Dataset.dict()`
+- `Dataset.dataframe`: A synonym for `Dataset.df()`
+- `Dataset.names`: A list of "title" values in the dataset.
+- `Dataset.texts`: A list of "text" values in the dataset. 
 
 Dataset objects can be parsed from a variety of formats:
 
@@ -81,13 +81,13 @@ For TSV files, an additional argument must be supplied:
 dataset = Dataset.parse_csv(source, sep="\t")
 ```
 
-CSV and TSV data is parsed with [pandas.read_csv()](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)`, so any Pandas keyword arguments for this method are accepted.
+CSV and TSV data is parsed with `[pandas.read_csv()](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)`, so any Pandas keyword arguments for this method are accepted.
 
 ### Excel Files (`Dataset.parse_excel()`)
 
 Excel files are treated exactly like CSV and TSV files, except that they are parsed with [`pandas.read_excel()`](https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html) and accept arguments for that method. `Dataset.parse_excel()` requires a filepath or url as the source of the data.
 
-## Dict Format (`Dataset.parse_dict()`)
+### Dictionaries (`Dataset.parse_dict()`)
 
 Data in dict format must either have "title" and "text" fields or the `title_field` and `text_field` arguments must be supplied to indicate which fields should be converted to these field names. For instance:
 
