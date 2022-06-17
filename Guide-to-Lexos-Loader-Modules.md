@@ -31,11 +31,90 @@ loader.load(paths)
 
 > **Note:** This module is not quite ready for use. It has been tested with local files, but it has not yet been tested with directories or urls.
 
-It is increasingly common for text analysis and NLP tools to use datasets in which many texts are stored in a single file. The simplest is a line-delineated plain text file, where each text is on a separate line. The `dataset` module's `Loader` class accepts a file of this sort as input. Note that files of this type do not contain metadata with the name of each text. The loader will therefore use the path minus the file extension as the label for all texts.
+It is increasingly common for text analysis and NLP tools to use datasets in which many texts are stored in a single file. The simplest is a line-delineated plain text file, where each text is on a separate line. Other common formats include csv/tsv with one text per row, json, jsonl (new-line delineated json), and Excel spreadsheets. Ideally, there should be a `DatasetLoader` module, parallelling the standard `Loader`, to handle these formats. Work on this is in progress but is not yet ready for prime time. In the meantime, a fairly powerful `Dataset` class is available, which does much of the required. Works. If called in a form like `dataset = Dataset.parse_csv("source.csv")`, a list of texts can then be accessed with `dataset.texts`. These can then be added to the standard `Loader` like any other list of texts.
 
-Other common formats include csv/tsv with one text per row, json, and jsonl (new-line delineated json). These formats contain a single text per line or json object, along with metadata. It is therefore necessary for the user to indicate which column or json field contains the text and which contains the name of the text. These are indicated with the keywords `text_column` and `title_column` (for csv/tsv) and `text_key` and `title_key` (for json and jsonl). If the loader cannot identify a title for the text, it will use the path, minus the extension. Internally, csv and json files are read using `pandas.read_csv` and `pandas.read_json`, so additional keywords accepted by the pandas API may be necessary to read the precise format of the data.
+A preliminary draft of the documentation for using the `Dataset` class is provided below.
 
-The Lexos loader extracts the text strings, which can be accessed from `Loader.texts`. Other than a name to use as the text's label, the loader does not make use of any other metadata contained within csv or json-style files. However, this information can be accessed by calling `Loader.df`. This is a standard pandas dataframe, which can be manipulated to extract any information required.
+A Dataset object is an instance [Pydantic](https://pydantic-docs.helpmanual.io/) model. This means that printing it gives a handy keyword representation. You can also export it in dict or json format with `Dataset.dict()` or `Dataset.json()`. These Pydantic helper methods have been extended to include `Dataset.df()` to export to a Pandas dataframe.
+
+Datasets have four built-in properties:
+
+- Dataset.data: A synonym for `Dataset.dict()`
+- Dataset.dataframe: A synonym for `Dataset.df()`
+- Dataset.names: A list of "title" values in the dataset.
+- Dataset.texts: A list of "text" values in the dataset. 
+
+Dataset objects can be parsed from a variety of formats:
+
+1. Line-delimited texts.
+2. CSV and TSV formats.
+3. Excel files.
+4. Dict format.
+5. JSON format.
+6. Line-delimited JSON format (.jsonl)
+
+Except in the cases of dicts and Excel files, the input can either be a string or a path/url to a file containing the string. Dicts must obviously be dicts, and Excel files must be read from a path.
+
+Each format requires a slightly different constructor method, detailed below:
+
+### Line-Delimited Texts (`Dataset.parse_string()`)
+
+Line-delimited texts are strings containing multiple texts, each on a separate line.
+
+Datasets are constructed from line-delimited texts using `Dataset.parse_string(source)`, where source is a string, filepath , or url.
+
+Since line-delimited texts contain no metadata, a list of labels must also be supplied, and the number of labels (generally text titles) must match the number of lines in the string or file. For example:
+
+```python
+dataset = Dataset.parse_string(source, labels=["Text1", "Text2"])
+```
+
+### CSV and TSV Formats (`Dataset.parse_csv()`)
+
+Data in CSV or TSV format must have headers and the headers should ideally contain "title" and "text". If they do not, the `title_col` and `text_col` arguments can be supplied to indicate which titles should be converted to these header names. For instance:
+
+dataset = Dataset.parse_csv(source, title_col="label", text_col="content")
+
+For TSV files, an additional argument must be supplied:
+
+```python
+dataset = Dataset.parse_csv(source, sep="\t")
+```
+
+CSV and TSV data is parsed with [pandas.read_csv()](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)`, so any Pandas keyword arguments for this method are accepted.
+
+### Excel Files (`Dataset.parse_excel()`)
+
+Excel files are treated exactly like CSV and TSV files, except that they are parsed with [`pandas.read_excel()`](https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html) and accept arguments for that method. `Dataset.parse_excel()` requires a filepath or url as the source of the data.
+
+## Dict Format (`Dataset.parse_dict()`)
+
+Data in dict format must either have "title" and "text" fields or the `title_field` and `text_field` arguments must be supplied to indicate which fields should be converted to these field names. For instance:
+
+
+```python
+dataset = Dataset.parse_dict(source, title_field="label", text_field="content")
+```
+
+### JSON Format (`Dataset.parse_json()`)
+
+Data in JSON format must either have "title" and "text" fields or the `title_field` and `text_field` arguments must be supplied to indicate which fields should be converted to these field names. For instance:
+
+```python
+dataset = Dataset.parse_json(source, title_field="label", text_field="content")
+```
+
+JSON data is parsed with `[pandas.read_json()](https://pandas.pydata.org/docs/reference/api/pandas.read_json.html)`, so any Pandas keyword arguments for this method are accepted. Note, however, that the `lines=True` argument should not be used to load line-delimited JSON. Instead, the `Dataset.parse_jsonl()` method below should be used.
+
+### Line-Delimited JSON Format (.jsonl) (`Dataset.parse_json()`)
+
+Data in Line-Delimited JSON format must either have "title" and "text" fields or the `title_field` and `text_field` arguments must be supplied to indicate which fields should be converted to these field names. For instance:
+
+```python
+dataset = Dataset.parse_jsonl(source, title_field="label", text_field="content")
+```
+
+JSON data is parsed with [pandas.read_json()](https://pandas.pydata.org/docs/reference/api/pandas.read_json.html)`, so any Pandas keyword arguments for this method are accepted.
 
 ## Integration with the `Corpus` Module
 
