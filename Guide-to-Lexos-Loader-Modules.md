@@ -81,7 +81,7 @@ For TSV files, an additional argument must be supplied:
 dataset = Dataset.parse_csv(source, sep="\t")
 ```
 
-CSV and TSV data is parsed with `[pandas.read_csv()](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)`, so any Pandas keyword arguments for this method are accepted.
+CSV and TSV data is parsed with [`pandas.read_csv()`](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html), so any Pandas keyword arguments for this method are accepted.
 
 ### Excel Files (`Dataset.parse_excel()`)
 
@@ -104,7 +104,7 @@ Data in JSON format must either have "title" and "text" fields or the `title_fie
 dataset = Dataset.parse_json(source, title_field="label", text_field="content")
 ```
 
-JSON data is parsed with `[pandas.read_json()](https://pandas.pydata.org/docs/reference/api/pandas.read_json.html)`, so any Pandas keyword arguments for this method are accepted. Note, however, that the `lines=True` argument should not be used to load line-delimited JSON. Instead, the `Dataset.parse_jsonl()` method below should be used.
+JSON data is parsed with [`pandas.read_json()`](https://pandas.pydata.org/docs/reference/api/pandas.read_json.html), so any Pandas keyword arguments for this method are accepted. Note, however, that the `lines=True` argument should not be used to load line-delimited JSON. Instead, the `Dataset.parse_jsonl()` method below should be used.
 
 ### Line-Delimited JSON Format (.jsonl) (`Dataset.parse_json()`)
 
@@ -114,7 +114,7 @@ Data in Line-Delimited JSON format must either have "title" and "text" fields or
 dataset = Dataset.parse_jsonl(source, title_field="label", text_field="content")
 ```
 
-JSON data is parsed with [pandas.read_json()](https://pandas.pydata.org/docs/reference/api/pandas.read_json.html)`, so any Pandas keyword arguments for this method are accepted.
+JSON data is parsed with [`pandas.read_json()`](https://pandas.pydata.org/docs/reference/api/pandas.read_json.html), so any Pandas keyword arguments for this method are accepted.
 
 ## Integration with the `Corpus` Module
 
