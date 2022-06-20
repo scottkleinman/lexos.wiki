@@ -31,27 +31,37 @@ loader.load(paths)
 
 > **Note:** Good test data for datasets is not yet available.
 
-It is increasingly common for text analysis and NLP tools to use datasets in which many texts are stored in a single file. The simplest is a line-delineated plain text file, where each text is on a separate line. Other common formats include csv/tsv with one text per row, json, jsonl (new-line delineated json), and Excel spreadsheets. Ideally, there should be a `DatasetLoader` module, parallelling the standard `Loader`, to handle these formats. Work on this is in progress but is not yet ready for prime time. In the meantime, a fairly powerful `Dataset` class is available, which does much of the required. Works. If called in a form like `dataset = Dataset.parse_csv("source.csv")`, a list of texts can then be accessed with `dataset.texts`. These can then be added to the standard `Loader` like any other list of texts. See the bottom of this section for an example.
+It is increasingly common for text analysis and NLP tools to use datasets in which many texts are stored in a single file. The simplest is a line-delineated plain text file, where each text is on a separate line. Other common formats include csv/tsv with one text per row, json, jsonl (new-line delineated json), and Excel spreadsheets. Lexos provides a `Dataset` class to parse data in a variety of formats into a common data structure. If called in a form like `dataset = Dataset.parse_csv("source.csv")`, a list of texts can then be accessed with `dataset.texts`.
 
-A preliminary draft of the documentation for using the `Dataset` class is provided below.
+There is also a more complext `DatasetLoader` class, which can be called in a form like `dataset = DatasetLoader("source.csv")`. Internally, this tries to guess and implement the correct `Dataset` constructor method. The `DatasetLoader` can also be used to load items from directories or zip archives, although it will fail if individual items are in different formats. In this case, it is better to parse each item one by one.
+
+A preliminary draft of the documentation for using the `Dataset` and `DatasetLoader` classes is provided below.
 
 A Dataset object is an instance [Pydantic](https://pydantic-docs.helpmanual.io/) model. This means that printing it gives a handy keyword representation. You can also export it in dict or json format with `Dataset.dict()` or `Dataset.json()`. These Pydantic helper methods have been extended to include `Dataset.df()` to export to a Pandas dataframe.
 
-Datasets have four built-in properties:
+Datasets have three built-in properties:
 
 - `Dataset.data`: A synonym for `Dataset.dict()`
-- `Dataset.dataframe`: A synonym for `Dataset.df()`
 - `Dataset.names`: A list of "title" values in the dataset.
-- `Dataset.texts`: A list of "text" values in the dataset. 
+- `Dataset.texts`: A list of "text" values in the dataset.
+
+Dataset objects are iterable, meaning that you can loop through them with the following:
+
+```python
+# No need to use `dataset.data`
+for item in dataset:
+    ...
+```
 
 Dataset objects can be parsed from a variety of formats:
 
-1. Line-delimited texts.
-2. CSV and TSV formats.
-3. Excel files.
-4. Dict format.
+1. Python dicts.
+2. Line-delimited texts.
+3. CSV and TSV formats.
+4. Excel files.
 5. JSON format.
 6. Line-delimited JSON format (.jsonl)
+7. Directories and zip archives containing files in the above formats.
 
 Except in the cases of dicts and Excel files, the input can either be a string or a path/url to a file containing the string. Dicts must obviously be dicts, and Excel files must be read from a path.
 
@@ -91,7 +101,6 @@ Excel files are treated exactly like CSV and TSV files, except that they are par
 
 Data in dict format must either have "title" and "text" fields or the `title_field` and `text_field` arguments must be supplied to indicate which fields should be converted to these field names. For instance:
 
-
 ```python
 dataset = Dataset.parse_dict(source, title_field="label", text_field="content")
 ```
@@ -116,33 +125,29 @@ dataset = Dataset.parse_jsonl(source, title_field="label", text_field="content")
 
 JSON data is parsed with [`pandas.read_json()`](https://pandas.pydata.org/docs/reference/api/pandas.read_json.html), so any Pandas keyword arguments for this method are accepted.
 
+### The `DatasetLoader` Class
+
+The `DatasetLoader` class attempts to auto-detect the data format an apply the correct constructor method. Like the `Dataset` class, it is iterable, so you can call individual items with commands like `dataset[0]["title"]` to get the title of the first item in the dataset. An instance is constructed as follows:
+
+```python
+from lexos.io.dataset import Dataset, DatasetLoader
+
+dataset = DatasetLoader("source.csv", title_col="label", text_col="content")
+```
+
+Notice that, although the format is detected, you may still need to provide information required by the `Dataset.parse_csv()` method for your data to be parsed correctly.
+
 ### Methods of Combining Datasets with the Standard `Loader` Class
 
 If you know the data type of your data (say, a CSV), the simplest method of adding a dataset to the `Loader` is as follows:
 
 ```python
-from lexos.io.dataset import Dataset
-from lexos.io.smart import Loader
-
-dataset = Dataset.parse_csv("source.csv")
-loader = Loader()
-loader.texts = dataset.texts
-```
-
-The `DatasetLoader` class provides some general format detection so that you do not need to remember to call `parse_csv()`: 
-
-```python
 from lexos.io.dataset import Dataset, DatasetLoader
 from lexos.io.smart import Loader
 
-dataset = DatasetLoader("source.csv")
 loader = Loader()
-loader.texts = dataset.data.texts
+dataset = Dataset.parse_csv("source.csv") # or `dataset = DatasetLoader("source.csv")`
+loader.titles = dataset.titles
+loader.texts = dataset.texts
 ```
 
-Additionally, `DatasetLoader` can handle zip archives and multiple files, as long as they have the same metadata requirements.
-
-
-## Integration with the `Corpus` Module
-
-Anything that employs metadata or a persistent method of storing and accessing texts should probably be managed with the `Corpus` module. This section is provided for notes about how the `Corpus` module employs the various loader modules.
