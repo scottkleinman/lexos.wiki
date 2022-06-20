@@ -33,7 +33,7 @@ loader.load(paths)
 
 It is increasingly common for text analysis and NLP tools to use datasets in which many texts are stored in a single file. The simplest is a line-delineated plain text file, where each text is on a separate line. Other common formats include csv/tsv with one text per row, json, jsonl (new-line delineated json), and Excel spreadsheets. Lexos provides a `Dataset` class to parse data in a variety of formats into a common data structure. If called in a form like `dataset = Dataset.parse_csv("source.csv")`, a list of texts can then be accessed with `dataset.texts`.
 
-There is also a more complext `DatasetLoader` class, which can be called in a form like `dataset = DatasetLoader("source.csv")`. Internally, this tries to guess and implement the correct `Dataset` constructor method. The `DatasetLoader` can also be used to load items from directories or zip archives, although it will fail if individual items are in different formats. In this case, it is better to parse each item one by one.
+There is also a more complex `DatasetLoader` class, which can be called in a form like `dataset = DatasetLoader("source.csv")`. Internally, this tries to guess and implement the correct `Dataset` constructor method. The `DatasetLoader` can also be used to load items from directories or zip archives, although it will fail if individual items are in different formats. In this case, it is better to parse each item one by one.
 
 A preliminary draft of the documentation for using the `Dataset` and `DatasetLoader` classes is provided below.
 
@@ -45,13 +45,14 @@ Datasets have three built-in properties:
 - `Dataset.names`: A list of "title" values in the dataset.
 - `Dataset.texts`: A list of "text" values in the dataset.
 
-Dataset objects are iterable, meaning that you can loop through them with the following:
+`Dataset` objects are iterable, meaning that you can loop through them with the following:
 
 ```python
-# No need to use `dataset.data`
 for item in dataset:
     ...
 ```
+
+**Important:** The `Dataset` object yields generator. If you want the output as a list, use `list(generator)` or call `dataset.data`. Note that, if you have a lot of texts, or longer texts, these will require you to load the entire dataset into memory. This may cause problems such as exceeding your buffer capacity in a Jupyter notebook. You can avoid these problems by iterating through the generator. 
 
 Dataset objects can be parsed from a variety of formats:
 
@@ -127,7 +128,7 @@ JSON data is parsed with [`pandas.read_json()`](https://pandas.pydata.org/docs/r
 
 ### The `DatasetLoader` Class
 
-The `DatasetLoader` class attempts to auto-detect the data format an apply the correct constructor method. Like the `Dataset` class, it is iterable, so you can call individual items with commands like `dataset[0]["title"]` to get the title of the first item in the dataset. An instance is constructed as follows:
+The `DatasetLoader` class attempts to auto-detect the data format an apply the correct constructor method. Like the `Dataset` class, it is iterable, so you can call individual items with commands like `dataset[0]["title"]` to get the title of the first item in the dataset. Like the `Dataset` class, the output of a `DatasetLoader` object is a generator. An instance is constructed as follows:
 
 ```python
 from lexos.io.dataset import Dataset, DatasetLoader
