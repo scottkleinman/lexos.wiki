@@ -1,4 +1,4 @@
-Welcome to the Lexos development wiki!
+<img src="images/dragon.svg" alt="Dragon" height="32" width="32"> Welcome to the Lexos development wiki!
 
 # [Editing-the-Wiki](https://github.com/scottkleinman/lexos/wiki/Editing-the-Wiki)
 * [Problems Installing Dependencies](https://github.com/scottkleinman/lexos/wiki/Problems-Installing-Dependencies)
