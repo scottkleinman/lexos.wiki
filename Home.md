@@ -1,4 +1,4 @@
-[[/images/dragon.svg|alt=Dragon]] Welcome to the Lexos development wiki!
+<img src="/images/dragon.svg" alt="Dragon" height="16" width="16"> Welcome to the Lexos development wiki!
 
 * [Problems Installing Dependencies](https://github.com/scottkleinman/lexos/wiki/Problems-Installing-Dependencies)
 * [Installing Poetry](https://github.com/scottkleinman/lexos/wiki/Installing-Poetry)
