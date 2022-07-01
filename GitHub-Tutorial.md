@@ -36,12 +36,13 @@ When making changes to a GitHub project, you usually do not want to make changes
     
 >You do not want to have your branch be significantly behind main, so you will want to periodically pull from the remote main into your local main, move to the branch you are working on, and run `git merge main` to bring the branch up to date with the remote main. Conflicts may arise between main and your branch when you do this, so those will need to be resolved. Visual Studio Code has an intuitive ui to help manage resolving conflicts.  
   
-When you are ready to merge you branch into the main branch the best way to do so is on GitHub. Make sure to push your final changes to the branch the navigate to the repo on GitHub. On the main page of the repo there should be a message saying:  
- "you recently pushed branches:"  
-branch_name (time since branch was pushed)  
-There should be a button attached to the message that says "Compare & pull request." Clicking that will allow you to create a request for the branch to be merged into the main branch. Give the request a title and a good description of the changes made, then click create pull request.  
-  
-If the recently pushed branches message does not appear, you can still create the pull request. Navigate to pull requests tab of the repo and click on the new pull request button. From here there will be two branch names separated by a left-pointing arrow. Make sure the branch on the left is main, and the branch on the right is the branch you wish to merge. Click "create pull request" which will bring you the screen to add a title and description.
+When you are ready to merge you branch into the main branch the best way to do so is on GitHub. Make sure to push your final changes to the branch then navigate to the repo on GitHub. On the main page of the repo there should be a message near the top that looks like this:  
+   
+[[/images/create_pr_message.png|Prompt to create a pull request for a new branch.]]   
+   
+
+
+Clicking the "Compare & pull request" button will allow you to create a request for the branch to be merged into the main branch. Give the request a title and a good description of the changes made, then click create pull request.  
 
 ## Video Tutorials
 
