@@ -1,3 +1,4 @@
+<p><strong style="color: red;">This Wiki is obsolete and is kept for historical purposes. See the Project Documentation for information for developers.</strong></p>
 <img src="images/dragon.svg" alt="Dragon" height="32" width="32"> Welcome to the Lexos development wiki!
 
 * [Editing the Wiki](https://github.com/scottkleinman/lexos/wiki/Editing-the-Wiki)
